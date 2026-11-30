@@ -33,12 +33,12 @@ table.pt{border-collapse:collapse;margin:6px 0} table.pt td{border:1px solid #30
 <div class="note">⚠️ 唯一注意事项：最近跑步心率容易飘高，出门前几分钟压着点，别一上来就冲。</div>
 </div>
 <div style="margin-top:12px;background:#161b22;border:1px solid #30363d;border-radius:12px;padding:12px">
-<div style="font-size:13px;color:#8b949e">📅 <span id="rfTime">数据更新于 11月30日 16:15</span>（每天 07:00 自动更新，17:00 复盘后也会更新）</div>
+<div style="font-size:13px;color:#8b949e">📅 <span id="rfTime">数据更新于 11月30日 17:00</span>（每天 07:00 自动更新，17:00 复盘后也会更新）</div>
 <button id="rfBtn" onclick="refreshBoard()" style="display:block;width:100%;margin-top:8px;padding:13px;background:#1f6feb;border:none;border-radius:10px;color:#fff;font-size:16px;font-weight:600;cursor:pointer">🔄 刷新数据</button>
 <div id="rfStatus" style="font-size:13px;color:#8b949e;margin-top:8px;min-height:18px"></div>
 </div>
 <script>
-const CUR = "11月30日 16:15";
+const CUR = "11月30日 17:00";
 async function refreshBoard(){
   const btn=document.getElementById('rfBtn'), st=document.getElementById('rfStatus');
   btn.disabled=true; btn.style.opacity=.6; st.textContent='正在检查最新数据…';
@@ -82,7 +82,7 @@ async function refreshBoard(){
 <h3>处方引擎（后台状态机 P0–P4）</h3>
 <div class='box'><div class='ptitle2'>✅ 今日已完成训练</div><div class='ptext'>今日已练：磨心率 4.0km。明日预告见下。</div><div class='ptitle2'>明日（后台参考）· 🟢 准许开跑 · Z2 甜区高步频有氧跑</div><div class='chips'><div class='chip'><span>心率锁</span><b>≤126</b></div><div class='chip'><span>步频底线</span><b>165</b></div><div class='chip'><span>力量</span><b>今日休</b></div><div class='chip'><span>时长</span><b>35–40 分</b></div></div><div class='ptext'>35–40 分钟 Z2：心率死锁 ≤126（甜区 120–126），步频底线 165（红线 160）；跑后 10 分钟足底滚球+臀腿拉伸，当日不加下肢重训。</div></div>
 <h3>⚠️ 风控引擎（后台）</h3>
-<div class='warn'>🟡 <b>CADENCE_DROP</b> 步频防塌陷（跑段口径）：最近跑段步频 162 spm、跑段触地 301 ms。下次跑开节拍器锁 165–168，小步快倒；心率破 126 切 60 秒快走，不许低步频硬撑。</div><div class='warn'>🟡 <b>HR_DRIFT</b> 甜区漂移：近次 Z2 跑心率 >126 时长占比 >15%。下次前 8 分钟压在 118 内，上坡改快走，用步频把心率拉回 122 附近。</div><div class='warn'>🟡 <b>JOINT_OVERLOAD</b> 90kg 关节警戒：膝通道 ACWR 1.15、足底通道 1.17、近7天步数增幅 36.4%。严禁下坡加速，选软路面；下次力量加单腿臀中肌+屈膝提踵。</div>
+<div class='warn ok'>近 7–14 天无风控警告。</div><div class='cooled'>冷却中（72h，未恶化）：🔸 CADENCE_DROP · 🔸 HR_DRIFT · 🔸 JOINT_OVERLOAD</div>
 <h3>核心 KPI（后台中间变量，仅供复盘）</h3>
 <div class="kpis">
 <div class="kpi"><div class="name">ANS 就绪度</div><div class="val">🟢 Z +0.27</div><div class="sub">LnHRV 7日均 4.127（中位 4.094，MAD σ 0.119）· CV7 0.076（基线 0.082）· ΔRHR +2 · 无附加闸门触发。前台规则：连续 3 天 HRV 明显偏低才介入减量。</div></div>
@@ -91,5 +91,5 @@ async function refreshBoard(){
 <div class="kpi"><div class="name">力量锁（L0–L3）</div><div class="val">🟢 剩余 0h</div><div class="sub">下肢力量最近 2026-11-23（L2）· 膝 VAS 未录入 · 足底 VAS 未录入</div></div>
 </div>
 </details>
-<div class="foot">前台只执行 4 条死规则：医疗红线 → 疼痛熔断（痛感 ≥4 或连续 2 天 ≥3）→ 疲劳减量（睡眠 &lt;5h / 昨天大重量下肢 / 晨脉高 ≥5 / HRV 连低 3 天）→ 默认正常跑。ACWR 在周跑量 &lt;15km 时前台停用；Pa:Hr 已移出每日决策。数据 2026-11-30 16:15（扬州时间），规格见私有仓 SPEC.md。</div>
+<div class="foot">前台只执行 4 条死规则：医疗红线 → 疼痛熔断（痛感 ≥4 或连续 2 天 ≥3）→ 疲劳减量（睡眠 &lt;5h / 昨天大重量下肢 / 晨脉高 ≥5 / HRV 连低 3 天）→ 默认正常跑。ACWR 在周跑量 &lt;15km 时前台停用；Pa:Hr 已移出每日决策。数据 2026-11-30 17:00（扬州时间），规格见私有仓 SPEC.md。</div>
 </body></html>
